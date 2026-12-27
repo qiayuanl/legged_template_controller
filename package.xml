@@ -10,7 +10,7 @@
     <buildtool_depend>ament_cmake</buildtool_depend>
     <build_depend>ament_cmake_auto</build_depend>
 
-    <depend>legged_rl_controllers</depend>
+    <depend version_gte="4.0.0">legged_rl_controllers</depend>
 
     <export>
         <build_type>ament_cmake</build_type>

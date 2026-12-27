@@ -1,18 +1,16 @@
-#include "legged_template_controller/TemplateController.h"
+#include <legged_rl_controllers/RlController.h>
 
 namespace legged {
-bool TemplateController::parserObservation(const std::string& name) {
-  std::cerr << "TemplateController::parserObservation got called with name: " << name << std::endl;
-  if (OnnxController::parserObservation(name)) {
-    return true;
+
+class TemplateController : public RlController {
+ protected:
+  ObservationTerms observationTerms() override {
+    auto terms = RlController::observationTerms();
+    // Add your own terms. The policy asks for them by name, and gets what the function returns:
+    // terms["my_observation"] = [this] { return vector_t(leggedModel()->getGeneralizedVelocity().head<3>()); };
+    return terms;
   }
-  if (name == "my_observation") {
-    // observationManager_->addTerm(std::make_shared<MyObservationTerm>(leggedModel));
-  } else {
-    return false;
-  }
-  return true;
-}
+};
 
 }  // namespace legged
 
