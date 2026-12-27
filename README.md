@@ -1,5 +1,7 @@
 ### HOW TO USE THIS TEMPLATE
 
+It needs `legged_control2` 4.0.0 or newer.
+
 > **DO NOT FORK** this is meant to be used from **[Use this template](https://github.com/qiayuanl/legged_template_controller/generate)** feature.
 
 1. Click on **[Use this template](https://github.com/qiayuanl/legged_template_controller/generate)**
